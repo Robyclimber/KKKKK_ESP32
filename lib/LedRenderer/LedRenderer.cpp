@@ -63,12 +63,17 @@ void LedRenderer::clear()
     if (initialized)
     {
         clearWall();
+        fill_solid(signLeds, AppConstants::SignLedPhysicalCount, CRGB::Black);
         FastLED.show();
     }
 
     circuitVisible = false;
     lastRenderedCircuitId = "";
     lastRenderedLedCount = 0;
+    signActive = false;
+    signTurnOffAtMs = 0UL;
+    signText = "";
+    signScrollColumn = 0;
 }
 
 bool LedRenderer::showCircuit(const CircuitDefinitionDto& circuit, const std::vector<ResolvedLedCommand>& ledCommands)
